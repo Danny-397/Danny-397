@@ -2,7 +2,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/banner-dark-tall.svg">
   <source media="(max-width: 600px)" srcset="assets/banner-light-tall.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img alt="Dan Lichtenberger. I build and ship, from scratch, machine learning, post-quantum security, quantitative finance and interactive art. Six projects deployed, 1,845 tests in CI, two releases archived with DOIs. Projects: QuantumSafe Scan (on PyPI, 11 languages), RL Trader (paper with a DOI), Tradeski (live AI assistant), AlphaGlyph (overfitting detector), a chess engine that learns by self-play, and Neural Canvas (hand-tracked art)." src="assets/banner-light.svg" width="100%">
+  <img alt="Dan Lichtenberger. I build and ship, from scratch, machine learning, post-quantum security, quantitative finance and interactive art. Six projects deployed, 1,849 tests in CI, two releases archived with DOIs. Projects: QuantumSafe Scan (on PyPI, 11 languages), RL Trader (paper with a DOI), Tradeski (live AI assistant), AlphaGlyph (overfitting detector), a chess engine that learns by self-play, and Neural Canvas (hand-tracked art)." src="assets/banner-light.svg" width="100%">
 </picture>
 
 <p align="center">
@@ -27,13 +27,13 @@ I build software end to end, from the model or algorithm to the backend to the s
 
 <br>
 
-<a href="https://www.tradeski.dev"><picture><source media="(max-width: 600px)" srcset="assets/03-tradeski-tall.svg"><img src="assets/03-tradeski.svg" width="100%" alt="Tradeski: a real-time market dashboard with an assistant grounded in your holdings. 79% on held-out assistant eval questions, every indicator hand-coded on NumPy, 351 tests."></picture></a>
+<a href="https://www.tradeski.dev"><picture><source media="(max-width: 600px)" srcset="assets/03-tradeski-tall.svg"><img src="assets/03-tradeski.svg" width="100%" alt="Tradeski: a real-time market dashboard with an assistant grounded in your holdings. 79% on held-out assistant eval questions, every indicator hand-coded on NumPy, 353 tests."></picture></a>
 
 **[Open the dashboard](https://www.tradeski.dev)** · [Source](https://github.com/Danny-397/Tradeski) · [Assistant eval](https://github.com/Danny-397/Tradeski/blob/main/docs/ski-eval/README.md) · [Report](https://danny-397.github.io/reports/tradeski-technical-report.html) &nbsp;—&nbsp; WebSockets, FRED macro data, Claude Haiku with nine tools and a check on every figure it quotes
 
 <br>
 
-<a href="https://alphaglyph.org"><picture><source media="(max-width: 600px)" srcset="assets/04-alphaglyph-tall.svg"><img src="assets/04-alphaglyph.svg" width="100%" alt="AlphaGlyph: a backtesting lab with overfitting detection built in, Deflated Sharpe, PBO and walk-forward tests on every strategy. A 106k-parameter transformer served as ONNX in 512 MB, 337 tests."></picture></a>
+<a href="https://alphaglyph.org"><picture><source media="(max-width: 600px)" srcset="assets/04-alphaglyph-tall.svg"><img src="assets/04-alphaglyph.svg" width="100%" alt="AlphaGlyph: a backtesting lab with overfitting detection built in, Deflated Sharpe, PBO and walk-forward tests on every strategy. A 106k-parameter transformer served as ONNX in 512 MB, 339 tests."></picture></a>
 
 **[Run a backtest](https://alphaglyph.org)** · [Source](https://github.com/Danny-397/Alphaglyph) · [Report](https://danny-397.github.io/reports/alphaglyph-technical-report.html) &nbsp;—&nbsp; Deflated Sharpe, CPCV, Fama-French factor models, options analytics
 
