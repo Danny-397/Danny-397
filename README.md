@@ -2,7 +2,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/banner-dark-tall.svg">
   <source media="(max-width: 600px)" srcset="assets/banner-light-tall.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img alt="Dan Lichtenberger. I build and ship, from scratch, machine learning, post-quantum security, quantitative finance and interactive art. Six projects deployed, 1,888 tests in CI, two releases archived with DOIs. Projects: QuantumSafe Scan (on PyPI, 11 languages), RL Trader (paper with a DOI), Tradeski (live AI assistant), AlphaGlyph (overfitting detector), a chess engine that learns by self-play, and Neural Canvas (hand-tracked art)." src="assets/banner-light.svg" width="100%">
+  <img alt="Dan Lichtenberger. I build and ship, from scratch, machine learning, post-quantum security, quantitative finance and interactive art. Six projects deployed, 1,892 tests in CI, two releases archived with DOIs. Projects: QuantumSafe Scan (on PyPI, 11 languages), RL Trader (paper with a DOI), Tradeski (live AI assistant), AlphaGlyph (overfitting detector), a chess engine that learns by self-play, and Neural Canvas (hand-tracked art)." src="assets/banner-light.svg" width="100%">
 </picture>
 
 <p align="center">
@@ -15,7 +15,7 @@ I build software end to end, from the model or algorithm to the backend to the s
 
 <br>
 
-<a href="https://quantumsafescan.com"><picture><source media="(max-width: 600px)" srcset="assets/01-quantumsafe-tall.svg"><img src="assets/01-quantumsafe.svg" width="100%" alt="QuantumSafe Scan: finds quantum-vulnerable cryptography in 11 languages and names the NIST replacement. 95% precision on real-world code, 88% recall on held-out code, 624 tests."></picture></a>
+<a href="https://quantumsafescan.com"><picture><source media="(max-width: 600px)" srcset="assets/01-quantumsafe-tall.svg"><img src="assets/01-quantumsafe.svg" width="100%" alt="QuantumSafe Scan: finds quantum-vulnerable cryptography in 11 languages and names the NIST replacement. 95% precision on real-world code, 88% recall on held-out code, 626 tests."></picture></a>
 
 **[Scan your code](https://quantumsafescan.com)** · [Source](https://github.com/Danny-397/Quantum-Safe-Scan) · [PyPI](https://pypi.org/project/quantumsafe-scan/) · [GitHub Action](https://github.com/marketplace/actions/quantumsafe-scanner) · [Report](https://danny-397.github.io/reports/quantumsafe-technical-report.html) · [DOI](https://doi.org/10.5281/zenodo.23843488) &nbsp;—&nbsp; exports SARIF and CycloneDX CBOM; Shor's algorithm demonstrated in Qiskit
 
@@ -27,7 +27,7 @@ I build software end to end, from the model or algorithm to the backend to the s
 
 <br>
 
-<a href="https://www.tradeski.dev"><picture><source media="(max-width: 600px)" srcset="assets/03-tradeski-tall.svg"><img src="assets/03-tradeski.svg" width="100%" alt="Tradeski: a real-time market dashboard with an assistant grounded in your holdings. 79% on held-out assistant eval questions, every indicator hand-coded on NumPy, 355 tests."></picture></a>
+<a href="https://www.tradeski.dev"><picture><source media="(max-width: 600px)" srcset="assets/03-tradeski-tall.svg"><img src="assets/03-tradeski.svg" width="100%" alt="Tradeski: a real-time market dashboard with an assistant grounded in your holdings. 79% on held-out assistant eval questions, every indicator hand-coded on NumPy, 357 tests."></picture></a>
 
 **[Open the dashboard](https://www.tradeski.dev)** · [Source](https://github.com/Danny-397/Tradeski) · [Assistant eval](https://github.com/Danny-397/Tradeski/blob/main/docs/ski-eval/README.md) · [Report](https://danny-397.github.io/reports/tradeski-technical-report.html) &nbsp;—&nbsp; WebSockets, FRED macro data, Claude Haiku with nine tools and a check on every figure it quotes
 
