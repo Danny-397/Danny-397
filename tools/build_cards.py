@@ -133,45 +133,33 @@ def tall_card(*, slug, palette, eyebrow, title, desc, stats, visual, css, defs):
 
 
 # --------------------------------------------------------------------------- 01
+# Held-out return of every training run, in %, and buy-and-hold: the 30-seed study in
+# RL Trader's docs/assets/depth.json ("seeds"), rounded. One dot each, as on the site.
+RL_RUNS = [
+    ("Crypto", 10, [-42, -69, -67, -57, -63, -42, -12, -28, -18, -49, 78, -33, -59, 28, -72, -52, -1, -64, -72, -16, -45, -78, -64, -62, -61, -16, -66, -5, -42, -66]),
+    ("Stocks", 240, [-30, -44, -21, -25, -44, -32, -37, -13, 6, -25, -40, -33, -43, -20, -16, -35, -37, -12, -47, -42, 8, -27, -41, -47, -47, -38, -27, -52, -13, -20]),
+]
+
+
 def rl_trader():
-    p = dict(bg="#0a0b0c", edge="#26282c", ink="#eef0f2", muted="#9ba2ab", accent="#d4ff3f")
-    x0, x1 = 640, 964
-    rng = random.Random(7)
-    v = []
-    base = 128
-    v.append(t(x0, 40, "30 seeds per experiment", 12, p["muted"], MONO))
-    runs = []
-    for k in range(30):
-        y, pts = base, []
-        for i in range(40):
-            y += rng.gauss(-.35, 3.0)
-            pts.append((x0 + i * (x1 - x0) / 39, y))
-        runs.append(pts)
-    xs = [runs[0][i][0] for i in range(40)]
-    lo_ = [min(r[i][1] for r in runs) for i in range(40)]
-    hi_ = [max(r[i][1] for r in runs) for i in range(40)]
-    band = ("M" + " L".join(f"{xs[i]:.1f} {hi_[i]:.1f}" for i in range(40)) + " L"
-            + " L".join(f"{xs[i]:.1f} {lo_[i]:.1f}" for i in reversed(range(40))) + " Z")
-    v.append(f'<path class="f" style="animation-delay:.3s" d="{band}" fill="{p["accent"]}" fill-opacity=".07"/>')
-    for k, pts in enumerate(runs):
-        path = "M" + " L".join(f"{a:.1f} {b:.1f}" for a, b in pts)
-        v.append(f'<path class="rr" style="--len:420;animation-delay:{k * .13:.2f}s" d="{path}" fill="none" '
-                 f'stroke="#5d636b" stroke-opacity=".55" stroke-width="1.1" stroke-dasharray="420"/>')
-    mean = [sum(r[i][1] for r in runs) / 30 for i in range(40)]
-    mpath = "M" + " L".join(f"{xs[i]:.1f} {mean[i]:.1f}" for i in range(40))
-    v.append(f'<path class="d" style="--len:420;animation-delay:1s" d="{mpath}" fill="none" stroke="{p["accent"]}" '
-             f'stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="420"/>')
-    v.append(f'<circle class="mv" r="4.5" fill="{p["accent"]}">'
-             f'<animateMotion dur="7s" begin="1s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.6;1" '
-             f'calcMode="linear" path="{mpath}"/></circle>')
-    v.append(t(x1, 226, "mean across seeds", 12, p["accent"], MONO, anchor="end"))
-    css = """
-  .d { animation: draw 1.3s cubic-bezier(.4,0,.2,1) both; }
-  @keyframes rerun { 0% { stroke-dashoffset: var(--len); opacity: 1; } 45% { stroke-dashoffset: 0; opacity: 1; }
-                     85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-  .rr { animation: rerun 7s cubic-bezier(.4,0,.2,1) infinite backwards; }
-  @media (prefers-reduced-motion: reduce) { .mv { display: none; } }
-"""
+    p = dict(bg="#121821", edge="#2a3440", ink="#e4e8ec", muted="#a5afba", accent="#e0b354")
+    bench = "#8a96a3"
+    x0, x1, lo, hi = 640, 964, -75, 250
+    X = lambda r: x0 + (r - lo) / (hi - lo) * (x1 - x0)  # noqa: E731
+    v = [f'<circle cx="{x0 + 5}" cy="36" r="4" fill="{p["accent"]}"/>', t(x0 + 16, 40, "one training run", 12, p["muted"], MONO),
+         f'<rect x="{x0 + 166}" y="29" width="2.5" height="14" fill="{bench}"/>', t(x0 + 176, 40, "buy & hold", 12, p["muted"], MONO),
+         f'<path d="M{X(0):.1f} 62 V200" stroke="{p["edge"]}" stroke-width="1.2" stroke-dasharray="3 3"/>',
+         t(round(X(0), 1), 220, "0%", 12, p["muted"], MONO, anchor="middle")]
+    for row, (name, hold, runs) in enumerate(RL_RUNS):
+        y = 102 + row * 76
+        v.append(t(x0, y - 24, name, 14, p["ink"], SERIF, 600))
+        v.append(f'<path d="M{x0} {y} H{x1}" stroke="{p["edge"]}"/>')
+        for k, r in enumerate(runs):
+            v.append(f'<circle class="f" style="animation-delay:{.4 + row * .5 + k * .05:.2f}s" cx="{X(r):.1f}" '
+                     f'cy="{y + (k % 5 - 2) * 5}" r="3.6" fill="{p["accent"]}" stroke="{p["bg"]}"/>')
+        v.append(f'<rect x="{X(hold) - 1.25:.1f}" y="{y - 16}" width="2.5" height="32" fill="{bench}"/>')
+        v.append(t(round(X(hold), 1) + 1, y + 30, f"+{hold}%", 12, p["muted"], MONO, anchor="end" if hold > 100 else "start"))
+    css = ""
     card(slug="02-rl-trader", palette=p,
          eyebrow="02 · RESEARCH PAPER · REINFORCEMENT LEARNING",
          title="RL Trader",
@@ -269,8 +257,9 @@ def _path(pts):
 
 
 def alphaglyph():
-    p = dict(bg="#0e1411", edge="#22302a", ink="#e6ece8", muted="#a3b0a8", accent="#30d158")
-    red, yellow, grey = "#ff453a", "#ffd60a", "#6f7c75"
+    # the site is a light page: these are its own tokens
+    p = dict(bg="#f6f7f5", edge="#d5dad6", ink="#16201b", muted="#4e5a53", accent="#0e7a3b")
+    red, yellow, grey = "#c2342b", "#8f5c00", "#8b968f"
     spy, strat, trades, st = _backtest_example()
     n = len(strat)
     lo, hi = min(spy + strat), max(spy + strat)
@@ -518,7 +507,7 @@ def neural_canvas():
 # (name, hook, colour on dark, colour on light), in README order
 # what the rotating line under the name says, and which tiles it lights up
 PHRASES = [
-    ("machine learning.", (1, 4), "#d4ff3f", "#5f7a00"),
+    ("machine learning.", (1, 4), "#e0b354", "#85600f"),
     ("post-quantum security.", (0,), "#8ea0f2", "#4f63c9"),
     ("quantitative finance.", (2, 3), "#3fb950", "#1a7f37"),
     ("interactive art.", (5,), "#bab1f6", "#6e5fd6"),
@@ -527,7 +516,7 @@ CYCLE = 12  # seconds for all four phrases
 
 PROJECTS = [
     ("QuantumSafe Scan", "on PyPI · 11 languages", "#8ea0f2", "#4f63c9"),
-    ("RL Trader", "paper with a DOI", "#d4ff3f", "#5f7a00"),
+    ("RL Trader", "paper with a DOI", "#e0b354", "#85600f"),
     ("Tradeski", "live AI assistant", "#5b9bff", "#2f6fdb"),
     ("AlphaGlyph", "overfitting detector", "#3fb950", "#1a7f37"),
     ("Chess engine", "learns by self-play", "#c9a368", "#946b2d"),
